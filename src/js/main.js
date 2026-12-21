@@ -641,7 +641,7 @@
   function u() {
     t = false;
     var r = hs.getBoundingClientRect(), vh = window.innerHeight;
-    document.body.classList.toggle('hs-on', window.innerWidth <= 860 && r.top < vh * 0.3 && r.bottom > vh * 0.7);
+    document.body.classList.toggle('hs-on', r.top < vh * 0.3 && r.bottom > vh * 0.7);   /* the round buttons and pop-up step aside while the services strip is pinned */
   }
   function q() { if (!t) { t = true; requestAnimationFrame(u); } }
   window.addEventListener('scroll', window.POIENCE_gate(hs, q), { passive: true });
@@ -803,8 +803,8 @@
   /* only the home page opens it by itself; every other page just shows the round button */
   var story = document.querySelector('.story');
   if (!seen && story) {
-    if (window.matchMedia('(max-width: 700px)').matches && 'IntersectionObserver' in window) {
-      /* phones: the pop-up would cover the hero headings, so it waits until the visitor has scrolled past the hero */
+    if ('IntersectionObserver' in window) {
+      /* the pop-up would cover the hero (text on phones, the house drawing on desktop), so it waits until the visitor has scrolled past the hero */
       new IntersectionObserver(function (es, io) {
         var e = es[es.length - 1];
         if (!e.isIntersecting && e.boundingClientRect.bottom < 0) {

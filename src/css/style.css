@@ -6612,3 +6612,56 @@ body.hs-on .quick-fab { opacity: 0; pointer-events: none; transform: translateY(
 
 /* the pop-up steps out of the way while the services strip is on screen (like the round buttons do) */
 body.hs-on .quick { opacity: 0 !important; pointer-events: none !important; transform: translateY(12px) !important; }
+
+/* Quick-enquiry pop-up on short screens: smaller, and never taller than the space between the header and the round buttons */
+.quick { max-height: calc(100vh - 224px - 96px); overflow-y: auto; overscroll-behavior: contain; }
+@media (max-height: 820px) {
+  .quick { padding: 18px 16px 14px; }
+  .quick__p { display: none; }
+  .quick__t { font-size: 22px; margin-top: 2px; }
+  .quick__eyebrow { margin-bottom: 4px; }
+  .quick__opts { gap: 6px; margin-top: 10px; }
+  .quick__opt { padding: 8px 10px; gap: 10px; }
+  .quick__ic { width: 34px; height: 34px; }
+  .quick__ic svg { width: 18px; height: 18px; }
+  .quick__tx b { font-size: 14.5px; }
+  .quick__tx small { font-size: 12px; }
+}
+@media (max-height: 640px) {
+  .quick { max-height: calc(100vh - 224px - 80px); }
+  .quick__tx small { display: none; }
+  .quick__opt { padding: 7px 10px; }
+}
+
+/* Services strip on short laptop screens: cards were very wide and flat, so the photos were cropped to a thin band. Narrower cards keep the photo close to 2:1 */
+@media (min-width: 861px) and (max-height: 800px) {
+  .hs__card { flex: 0 0 clamp(340px, calc(var(--hsh) * 2.1), 560px) !important; }
+  :root { --hsh: min(31vh, 270px); }
+}
+@media (min-width: 861px) and (max-height: 660px) {
+  :root { --hsh: min(27vh, 190px); }
+}
+
+/* Service photos: keep the people's heads in frame (crop from the top-weighted part, no extra zoom) and a less flat shape */
+.hs__img img { object-position: 50% 14% !important; transform: translateX(var(--px, 0px)) scale(1) !important; }
+@media (min-width: 861px) and (max-height: 800px) {
+  .hs__card { flex: 0 0 clamp(300px, calc(var(--hsh) * 1.6), 440px) !important; }
+}
+
+/* Number tab on the service photos: smaller, so it no longer hides the people in the photo */
+.hs__n { font-size: 22px !important; height: 36px !important; min-width: 46px !important; padding: 0 12px !important; top: calc(var(--hsh) - 36px) !important; border-radius: 0 12px 0 0 !important; }
+@media (max-width: 860px) { .hs__n { font-size: 19px !important; height: 32px !important; min-width: 42px !important; padding: 0 10px !important; top: calc(var(--hsh) - 32px) !important; } }
+
+/* Quick-enquiry pop-up v2: light card that matches the page (the dark navy box looked heavy on the cream sections) */
+.quick { background: #FBF8F3 !important; color: var(--navy) !important; box-shadow: 0 22px 50px -18px rgba(26, 38, 64, .38), 0 4px 14px rgba(26, 38, 64, .08) !important; -webkit-user-select: none; user-select: none; }
+.quick__x { background: rgba(26, 38, 64, .07) !important; color: var(--navy) !important; }
+.quick__x:hover { background: rgba(26, 38, 64, .14) !important; }
+.quick__eyebrow { color: var(--copper-text) !important; }
+.quick__t { color: var(--navy) !important; }
+.quick__p { color: #5B6273 !important; }
+.quick__opt { background: #fff !important; color: var(--navy) !important; box-shadow: 0 1px 2px rgba(26, 38, 64, .06), 0 6px 14px -10px rgba(26, 38, 64, .25); }
+.quick__opt:hover, .quick__opt:focus-visible { background: var(--navy) !important; color: var(--ivory) !important; transform: translateX(-3px); }
+.quick__ic { background: rgba(196, 135, 98, .16) !important; color: var(--copper-text) !important; }
+.quick__opt:hover .quick__ic, .quick__opt:focus-visible .quick__ic { background: var(--copper) !important; color: var(--navy) !important; }
+.quick__tx small { color: #6A7184 !important; }
+.quick__opt:hover small, .quick__opt:focus-visible small { color: #D5D9E3 !important; }

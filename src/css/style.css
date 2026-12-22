@@ -44,7 +44,7 @@
   --navy-2: #24365A;
   --copper: #D29774;
   --copper-light: #EDB795;
-  --copper-text: #8A5638;
+  --copper-text: #82502F;
   /* copper for text on light backgrounds (AA) */
   --glow: #F2C46E;
   --ivory: #F5F0E8;
@@ -6665,3 +6665,11 @@ body.hs-on .quick { opacity: 0 !important; pointer-events: none !important; tran
 .quick__opt:hover .quick__ic, .quick__opt:focus-visible .quick__ic { background: var(--copper) !important; color: var(--navy) !important; }
 .quick__tx small { color: #6A7184 !important; }
 .quick__opt:hover small, .quick__opt:focus-visible small { color: #D5D9E3 !important; }
+
+/* Contrast: the faded (not yet active) service cards stay readable */
+.hs__card:not(.is-active) { opacity: .74; }
+
+/* Testimonials without the video: the two reviews sit side by side under the heading */
+#testimonials > .container { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: 'head' 'reviews' 'foot' !important; }
+#testimonials .rv__row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+@media (max-width: 900px) { #testimonials .rv__row { grid-template-columns: 1fr; } }

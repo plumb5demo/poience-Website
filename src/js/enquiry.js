@@ -4,14 +4,6 @@
   var cfg = window.POIENCE_CONFIG || {};
   var tel = cfg.PHONE_TEL || '+919940423352', wa = cfg.WHATSAPP || '919940423352';
 
-  /* ----- thank-you page: show the reference that was issued ----- */
-  var refBox = document.querySelector('[data-ref]');
-  if (refBox) {
-    var ref = new URLSearchParams(location.search).get('ref') || '';
-    if (/^POI-[A-Z0-9-]{6,24}$/.test(ref)) { refBox.hidden = false; refBox.querySelector('[data-ref-value]').textContent = ref; }
-    return;
-  }
-
   var form = document.querySelector('[data-enquiry]');
   if (!form) return;
   var typeSel = form.elements.type, rel = form.elements.relationship;
@@ -101,9 +93,9 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         clearTimeout(to);
-        if (j && j.ok && /^POI-[A-Z0-9-]{6,24}$/.test(j.ref || '')) {
+        if (j && j.ok) {
           if (window.POIENCE_track) window.POIENCE_track('enquiry_submitted', { enquiry_type: t });
-          location.href = 'thank-you.html?ref=' + encodeURIComponent(j.ref);
+          location.href = 'thank-you.html';
         } else { throw new Error((j && j.error) || 'rejected'); }
       })
       .catch(function (err) {

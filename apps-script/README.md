@@ -27,7 +27,7 @@ The website form posts to a small Google Apps Script. It stores each enquiry as 
 Each enquiry is sent to **one** inbox only, chosen by its type (the table above). The routing list is `ROUTES` at the top of `Code.gs`: to change where a type goes, edit that list and publish a new version.
 
 ## 3. Test before launch (do all of these)
-- [ ] Submit a **new owner** enquiry: one row appears, the reference (`POI-yymmdd-0001`) is shown on the thank-you page, the Info email receives it.
+- [ ] Submit a **new owner** enquiry: one row appears, the thank-you page opens, and the team emails arrive (both addresses).
 - [ ] Submit one enquiry of **each kind** (owner, tenant, maintenance, support, product/general): each reaches only its own inbox, and nothing is sent to the others.
 - [ ] Leave one inbox property empty and submit its kind: it arrives in the Info inbox instead (nothing is lost).
 - [ ] Give an email address: the customer acknowledgement arrives.
@@ -38,9 +38,13 @@ Each enquiry is sent to **one** inbox only, chosen by its type (the table above)
 ## How the website protects the form
 - Server-side validation of every field and of the enquiry type list.
 - Hidden honeypot field plus a minimum fill time to stop simple bots.
-- A one-time key per page load, so repeated sends return the same reference and add no extra row.
+- A one-time key per page load, so repeated sends add no extra row.
 - Values starting with `= + - @` are stored as plain text (no spreadsheet formula injection).
 - No keys or emails are stored in the website code. The browser only knows the public `/exec` URL.
 
 ## Using the Sheet
 Use a filter view on **Customer relationship** (New / Existing) and **Enquiry type**. Update the **Enquiry status** column by hand: New Enquiry, Contacted, Requirement Confirmed, Assessment/Inspection Scheduled, Quotation Shared, Awaiting Approval, Service Confirmed, In Progress, Completed, Closed.
+
+## Sheet tabs (current layout)
+
+Two tabs, created by `setupSheets()` (run once): **Owner Leads** and **Tenant Leads**. Tenant enquiries (find a home, notice period, Earn While You Exit, existing tenant support) go to Tenant Leads; owner enquiries and existing owner support go to Owner Leads. Exit valuation, maintenance, products and general questions follow the "I am a" answer (Tenant -> Tenant Leads, otherwise Owner Leads). The Enquiry type column says exactly what each enquiry was. Each tab has Status (dropdown), Assigned to, Follow-up date and Notes columns for the team. `testSubmission()` sends one test row and one test email.

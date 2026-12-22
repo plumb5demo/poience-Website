@@ -99,7 +99,7 @@ function jsonld(objs) { return objs.map(o => `<script type="application/ld+json"
 const ORG = () => ({
   '@context': 'https://schema.org', '@type': 'Organization', name: 'POIENCE Private Limited', alternateName: 'POIENCE', url: C.SITE_URL + '/',
   logo: C.SITE_URL + '/assets/img/brand/poience-logo.webp', telephone: C.PHONE_E164, areaServed: { '@type': 'City', name: 'Chennai' },
-  address: { '@type': 'PostalAddress', streetAddress: 'PRASADAM 4, 12 Street, Saraswathi Nagar Main Rd, Secretariat Colony, Lakshmipuram', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', postalCode: '600099', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', streetAddress: '151, Kambar St, Annai Indra Nagar Extn', addressLocality: 'Velachery, Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
   slogan: 'Your Property. Every Need. One Place.', sameAs: [C.INSTAGRAM]
 });
 function head(p) {
@@ -252,6 +252,15 @@ function note(t) { return `<p class="softnote">${t}</p>`; }
 const QUICK_SKIP = ['contact.html', 'thank-you.html'];
 const RE_QUICK = /\s*<button class="quick-fab"[\s\S]*?<\/aside>/;
 function fabsFor(file) { const f = tpl().fabs.trim(); return QUICK_SKIP.indexOf(file) > -1 ? f.replace(RE_QUICK, '') : f; }
+/* FAQPage structured data, built from the visible FAQ items on a page (so the schema always matches what visitors can read) */
+function faqLd(html) {
+  const txt = t => t.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&rsquo;|&#8217;/g, '’').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+  const out = [];
+  const re = /<span class="q">([\s\S]*?)<\/span>[\s\S]*?<div class="faq__a"[^>]*>\s*<div>\s*<p>([\s\S]*?)<\/p>/g;
+  let m;
+  while ((m = re.exec(html))) out.push({ '@type': 'Question', name: txt(m[1]), acceptedAnswer: { '@type': 'Answer', text: txt(m[2]) } });
+  return out.length ? jsonld([{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: out }]) + '\n' : '';
+}
 function page(p) {
   const html = `${head(p)}
 <body>
@@ -268,7 +277,7 @@ ${fabsFor(p.file)}
 </body>
 </html>
 `;
-  write(p.file, html);
+  write(p.file, html.replace('</head>', faqLd(html) + '</head>'));
 }
 function footerSite() {
   let s = ftText(tpl().site.replace(RE_FT_NAV, footerLinks()));
@@ -306,10 +315,10 @@ function patch(file, current) {
       .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
       .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
       .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
-      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '')
+      .replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '')
       .replace(/<script src="assets\/js\/(config|analytics)\.js" defer><\/script>\n?/g, '')
       .replace(/<script src="assets\/js\/main\.js" defer><\/script>\n/, '<script src="assets/js/config.js" defer></script>\n<script src="assets/js/main.js" defer></script>\n<script src="assets/js/analytics.js" defer></script>\n')
-      .replace('</head>', jsonld([ORG(), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'POIENCE', url: C.SITE_URL + '/' }]) + '\n</head>');
+      .replace('</head>', jsonld([ORG(), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'POIENCE', url: C.SITE_URL + '/' }]) + '\n' + faqLd(s) + '</head>');
   }
   write(file, s);
 }

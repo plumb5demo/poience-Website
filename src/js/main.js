@@ -756,29 +756,7 @@
   }, { rootMargin: '-45% 0px -45% 0px' }).observe(sec);
 })();
 
-/* Desktop call button: show and copy the number (browsers cannot place a call); phones keep the tel: link */
-(function () {
-  'use strict';
-  var fab = document.querySelector('.call-fab');
-  if (!fab || !window.matchMedia) return;
-  var desktop = window.matchMedia('(min-width: 901px) and (hover: hover)');
-  var label = fab.querySelector('.call-fab__n');
-  if (!label) return;
-  var number = label.textContent, timer;
-  fab.addEventListener('click', function (e) {
-    if (!desktop.matches) return;
-    e.preventDefault();
-    function done() {
-      label.textContent = 'Number copied'; fab.classList.add('is-copied');
-      clearTimeout(timer);
-      timer = setTimeout(function () { label.textContent = number; fab.classList.remove('is-copied'); }, 1800);
-    }
-    /* if copying is blocked the number is already on screen, so nothing else is needed */
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(number.split(" ").join("")).then(done, function () {});
-  });
-})();
-
-/* Home: quick-enquiry pop-up. It opens once per visit after a few seconds and can always be opened again with the round button above the call button. */
+/* Home: quick-enquiry pop-up. It opens once per visit after a few seconds and can always be opened again with the round button above the WhatsApp button. */
 (function () {
   'use strict';
   var box = document.getElementById('quick'), fab = document.querySelector('.quick-fab');

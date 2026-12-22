@@ -4032,58 +4032,6 @@ picture {
   }
 }
 
-/* Tap-to-call button (phones only), stacked above the WhatsApp button */
-.call-fab {
-  display: none;
-}
-
-@media (max-width: 900px) {
-  .call-fab {
-    position: fixed;
-    right: 20px;
-    bottom: 88px;
-    z-index: 90;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--navy);
-    color: var(--copper-light);
-    border: 1.5px solid rgba(237, 183, 149, .55);
-    box-shadow: 0 12px 30px rgba(8, 12, 22, .35);
-    text-decoration: none;
-    transition: transform .35s var(--ease-out), background .3s ease, color .3s ease;
-  }
-
-  .call-fab svg {
-    width: 24px;
-    height: 24px;
-  }
-
-  .call-fab span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-
-  .call-fab:active {
-    transform: scale(.94);
-  }
-
-  .call-fab::before {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(237, 183, 149, .45);
-    animation: callPulse 2.6s ease-out infinite;
-  }
-}
-
 @keyframes callPulse {
   0% {
     transform: scale(.9);
@@ -4092,13 +4040,6 @@ picture {
 
   100% {
     transform: scale(1.35);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .call-fab::before {
-    animation: none;
     opacity: 0;
   }
 }
@@ -4467,12 +4408,10 @@ picture {
 }
 
 /* "What we do" on phones: fit short screens, keep floating buttons off the cards */
-.call-fab,
 .wa-fab {
   transition: opacity .35s ease, transform .35s var(--ease-out), background .3s ease;
 }
 
-body.hs-on .call-fab,
 body.hs-on .wa-fab {
   opacity: 0;
   pointer-events: none;
@@ -6291,14 +6230,6 @@ a.ctile:hover { transform: translateY(-4px); color: var(--ink); box-shadow: 0 26
 .path__more:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .path__more:hover::after { transform: translateX(3px); }
 
-/* Call button also on desktop, stacked directly above WhatsApp */
-@media (min-width: 901px) {
-  .call-fab { position: fixed; right: 20px; bottom: 88px; z-index: 90; width: 56px; height: 56px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--navy); color: var(--copper-light); box-shadow: 0 10px 26px rgba(8, 12, 22, .3); text-decoration: none; transition: transform .35s var(--ease-out), background .3s ease; }
-  .call-fab svg { width: 24px; height: 24px; }
-  .call-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .call-fab:hover { transform: translateY(-3px); background: #1d2c47; }
-}
-
 /* ===== Header v3: quieter nav type, simple copper bar for the current page ===== */
 @media (min-width: 1101px) {
   .nav a:not(.btn) { font-size: 15px; font-weight: 500; letter-spacing: .02em; padding: 10px 14px; color: rgba(245, 240, 232, .82); }
@@ -6330,7 +6261,6 @@ a.ctile:hover { transform: translateY(-4px); color: var(--ink); box-shadow: 0 26
   .nav__sub { visibility: inherit; }
   .nav:not(.is-open), .nav:not(.is-open) * { pointer-events: none !important; }
 }
-
 
 /* Service cards v2: wider, shorter photo area so each photo shows almost in full */
 :root { --hsh: min(38vh, 340px); }
@@ -6389,16 +6319,6 @@ a.ctile:hover { transform: translateY(-4px); color: var(--ink); box-shadow: 0 26
 .cta-band .btn.btn--copper:hover { color: #fff !important; }
 .cta-band .btn.btn--ghost:hover { color: var(--navy) !important; }
 
-/* Desktop: the call button shows the number (a browser cannot place a call), click copies it */
-@media (min-width: 901px) and (hover: hover) {
-  .call-fab { width: auto; height: 50px; padding: 0 22px 0 18px; border-radius: 26px; gap: 10px; right: 20px; bottom: 88px; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
-  .call-fab { color: var(--copper-light); }
-  .call-fab svg { width: 20px; height: 20px; flex: none; }
-  .call-fab span.call-fab__n { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; color: var(--ivory); }
-  .call-fab:hover { background: #22355A; }
-  .call-fab.is-copied span.call-fab__n { color: var(--copper-light); }
-}
-
 /* ===== Header v4: active page = copper text + small dot (replaces the underline bar) ===== */
 @media (min-width: 1101px) {
   .nav a:not(.btn):hover { color: #fff; }
@@ -6412,8 +6332,6 @@ a.ctile:hover { transform: translateY(-4px); color: var(--ink); box-shadow: 0 26
   .nav a[aria-current="page"]:not(.btn)::after { transform: scale(1); opacity: 1; }
   .nav .nav__sub a::after { display: none; }
 }
-@media (min-width: 901px) and (hover: hover) { .call-fab svg { color: var(--copper-light) !important; stroke: var(--copper-light) !important; } }
-
 /* Phones: the hero progress bar and its label always fit left of the call / WhatsApp buttons */
 @media (max-width: 860px) {
   .story .keybar { right: 84px !important; padding-right: 0 !important; gap: 10px !important; font-size: 12px !important; }
@@ -6481,21 +6399,6 @@ a.ctile:hover { transform: translateY(-4px); color: var(--ink); box-shadow: 0 26
 
 /* Soft anchor scrolling (menu links, "back to top"), unless the visitor asked for reduced motion */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-
-/* Desktop call button v2: a round button like WhatsApp; the number slides out beside it on hover (click copies it) */
-@media (min-width: 901px) and (hover: hover) {
-  .call-fab { width: 56px; height: 56px; padding: 0; border-radius: 50%; gap: 0; border: 1.5px solid rgba(237, 183, 149, .55); }
-  .call-fab svg { width: 24px; height: 24px; }
-  .call-fab span.call-fab__n {
-    position: absolute; right: calc(100% + 14px); top: 50%; left: auto; width: auto; height: auto; overflow: visible; clip: auto;
-    padding: 11px 18px; border-radius: 14px; background: var(--navy); color: var(--ivory); font-size: 15px; font-weight: 600; letter-spacing: .01em; white-space: nowrap;
-    box-shadow: 0 14px 30px -12px rgba(8, 12, 22, .55);
-    opacity: 0; transform: translate(10px, -50%); pointer-events: none;
-    transition: opacity .25s ease, transform .35s var(--ease-out);
-  }
-  .call-fab:hover span.call-fab__n, .call-fab:focus-visible span.call-fab__n, .call-fab.is-copied span.call-fab__n { opacity: 1; transform: translate(0, -50%); }
-  .call-fab.is-copied span.call-fab__n { color: var(--copper-light); }
-}
 
 /* "A closer look": the wide sofa photo sits in a tall frame on desktop, so keep the sofa in view */
 .gal__fig--c img { object-position: 74% 50%; }
@@ -6577,7 +6480,7 @@ a.ctile:hover { transform: translateY(-4px); color: var(--ink); box-shadow: 0 26
 @media (max-height: 640px) { .quick__p { display: none; } .quick { bottom: 150px; } }
 @media (prefers-reduced-motion: reduce) { .quick { transition: none; } }
 
-/* Quick-enquiry launcher: a round button above the call button on the home page, so the pop-up can always be opened again */
+/* Quick-enquiry launcher: a round button above the WhatsApp button, so the pop-up can always be opened again */
 .quick-fab { position: fixed; right: 20px; bottom: 156px; z-index: 90; width: 56px; height: 56px; border-radius: 50%; border: 0; display: inline-flex; align-items: center; justify-content: center; background: var(--copper); color: var(--navy); cursor: pointer; box-shadow: 0 10px 26px rgba(8, 12, 22, .3); transition: transform .35s var(--ease-out), background .3s ease, opacity .35s ease; }
 .quick-fab:hover { transform: translateY(-3px); background: var(--copper-light); }
 .quick-fab svg { width: 24px; height: 24px; }
@@ -6673,3 +6576,12 @@ body.hs-on .quick { opacity: 0 !important; pointer-events: none !important; tran
 #testimonials > .container { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: 'head' 'reviews' 'foot' !important; }
 #testimonials .rv__row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
 @media (max-width: 900px) { #testimonials .rv__row { grid-template-columns: 1fr; } }
+
+/* Thank-you page: the buttons were touching the footer */
+.ph--thanks { padding-bottom: clamp(72px, 9vw, 128px) !important; }
+.ph--thanks .btn-row { margin-top: 32px; }
+
+/* The call button is gone: the quick-enquiry button sits directly above WhatsApp */
+.quick-fab { bottom: 88px !important; }
+.quick { bottom: 156px !important; max-height: calc(100vh - 156px - 96px); }
+@media (max-height: 640px) { .quick { max-height: calc(100vh - 156px - 80px); } }
